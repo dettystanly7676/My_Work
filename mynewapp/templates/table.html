@@ -1,0 +1,36 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center">Registered Users</h2>
+    <table class="table table-bordered mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>UID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{u.uid}}</td>
+                <td>{{u.name}}</td>
+                <td>{{u.email}}</td>
+                <td>{{u.contact}}</td>
+                <td>
+                    <a href="{% url 'edituser' u.uid %}" class="btn btn-sm btn-primary">EDIT</a>
+                    <a href="{% url 'deleteuser' u.uid %}" class="btn btn-sm btn-danger">DELETE</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No users registered.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="text-center">
+        <a href="{% url 'form' %}" class="btn btn-success">Add New User</a>
+    </div>
+</div>
+{% endblock %}

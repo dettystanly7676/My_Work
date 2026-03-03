@@ -1,0 +1,42 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow border-0 p-4">
+        <h2 class="fw-bold mb-4">Your Shopping Cart</h2>
+        {% if cart_items %}
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td><strong>{{ item.product.name }}</strong></td>
+                    <td>₹{{ item.product.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.subtotal }}</td>
+                    <td>
+                        <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-end">
+            <h2 class="fw-bold">Total: ₹{{ total }}</h2>
+            <button class="btn btn-success btn-lg px-5">Checkout</button>
+        </div>
+        {% else %}
+        <p class="text-center py-5">Empty cart. <a href="{% url 'gallery' %}">Go shopping!</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

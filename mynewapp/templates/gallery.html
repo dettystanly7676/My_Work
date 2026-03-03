@@ -1,0 +1,57 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center fw-bold mb-5">Browse Categories</h1>
+
+    <div class="row g-4 justify-content-center mb-5">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white text-center p-4 border-0 shadow" style="cursor:pointer;" onclick="showCategory('Food')">
+                <i class="fas fa-bone fa-2x mb-2"></i>
+                <h5>FOOD</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white text-center p-4 border-0 shadow" style="cursor:pointer;" onclick="showCategory('Toys')">
+                <i class="fas fa-volleyball-ball fa-2x mb-2"></i>
+                <h5>TOYS</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white text-center p-4 border-0 shadow" style="cursor:pointer;" onclick="showCategory('Grooming')">
+                <i class="fas fa-cut fa-2x mb-2"></i>
+                <h5>CARE</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white text-center p-4 border-0 shadow" style="cursor:pointer;" onclick="showCategory('Accessories')">
+                <i class="fas fa-bed fa-2x mb-2"></i>
+                <h5>BEDS</h5>
+            </div>
+        </div>
+    </div>
+
+    <div id="product-list" class="row">
+        {% for cat_name, items in sections.items %}
+            {% for p in items %}
+            <div class="col-md-3 mb-4 product-item {{ cat_name }}" style="display:none;">
+                <div class="card h-100 shadow border-0">
+                    <img src="https://loremflickr.com/300/200/pet,{{ cat_name|lower }}?lock={{ p.id }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">{{ p.name }}</h5>
+                        <h4 class="text-success">₹{{ p.price }}</h4>
+                        <a href="{% url 'add_to_cart' p.id %}" class="btn btn-warning w-100 rounded-pill mt-2">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function showCategory(cat) {
+        document.querySelectorAll('.product-item').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.' + cat).forEach(el => el.style.display = 'block');
+    }
+</script>
+{% endblock %}
